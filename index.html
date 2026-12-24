@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumo & Deep — The Boat That Doesn't Sink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-calm-top: #070b19;
+      --sky-calm-bot: #112240;
+      --sky-storm-top: #03050a;
+      --sky-storm-bot: #0b1322;
+      --gold: #f6c96c;
+      --gold-soft: rgba(246, 201, 108, 0.25);
+      --text: #e6ecf5;
+      --muted: #93a4bd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--sky-calm-top), var(--sky-calm-bot));
+      overflow-x: hidden;
+      transition: background 1.2s ease;
+    }
+
+    body.storm {
+      background: linear-gradient(180deg, var(--sky-storm-top), var(--sky-storm-bot));
+    }
+
+    /* Lightning Flash */
+    .lightning {
+      position: fixed;
+      inset: 0;
+      background: rgba(220, 235, 255, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    body.storm .lightning {
+      animation: flash 7s infinite;
+    }
+
+    @keyframes flash {
+      0%, 92%, 96%, 100% { opacity: 0; }
+      93% { opacity: 0.55; }
+      94% { opacity: 0.1; }
+      95% { opacity: 0.7; }
+    }
+
+    /* Rain Canvas */
+    #rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    body.storm #rain {
+      opacity: 1;
+    }
+
+    /* Stars & Moon */
+    .sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .moon {
+      position: absolute;
+      top: 7%;
+      right: 12%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf2, #dce6f5 70%, #9ab0cf);
+      box-shadow: 0 0 60px rgba(220, 235, 255, 0.35), 0 0 120px rgba(130, 170, 230, 0.18);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    body.storm .moon {
+      opacity: 0.22;
+      transform: scale(0.92);
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: twinkle 3.5s infinite ease-in-out alternate;
+    }
+
+    body.storm .star {
+      opacity: 0.12;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    /* Main Layout */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .badge {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      font-size: 0.72rem;
+      color: var(--gold);
+      border: 1px solid rgba(246, 201, 108, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: rgba(10, 16, 32, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.4vw, 1.38rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 20, 40, 0.72);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(246, 201, 108, 0.18);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #d4a243, #f6c96c);
+      color: #091020;
+      border: none;
+      font-weight: 600;
+    }
+
+    /* 3D Ocean & Boat Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      height: 360px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at 50% 28%, rgba(45, 75, 130, 0.28), rgba(6, 11, 24, 0.92) 72%);
+      box-shadow
